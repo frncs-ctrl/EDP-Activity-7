@@ -5,7 +5,7 @@ using System.Windows;
 
 namespace ICS_System
 {
-    public class DatabaseHelper
+    public class DatabaseHelper // This class is responsible for handling all database operations
     {
         
         private static readonly string ConnectionString = "Server=localhost;Database=school_management_system;User ID=root;Password=;";
@@ -19,7 +19,7 @@ namespace ICS_System
         {
             try
             {
-                using var connection = GetConnection();
+                using var connection = GetConnection(); //Method that returns a new MYSQL connection object
                 connection.Open();
                 return true;
             }
@@ -35,7 +35,7 @@ namespace ICS_System
         {
             try
             {
-                using var connection = GetConnection();
+                using var connection = GetConnection();//create connection using getconnection method
                 using var command = new MySqlCommand(query, connection);
                 if (parameters != null)
                 {
