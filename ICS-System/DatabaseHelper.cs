@@ -66,13 +66,13 @@ namespace ICS_System
                 }
 
                 using var adapter = new MySqlDataAdapter(command);
-                adapter.Fill(dataTable);
+                adapter.Fill(dataTable);//show error message if data retrival fails
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error fetching data: {ex.Message}", "Database Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-            return dataTable;
+            return dataTable;//Return the filled DataTable
         }
     }
 }
